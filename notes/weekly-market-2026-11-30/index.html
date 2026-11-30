@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>週次市場レポート 2026-11-30｜月曜フォローアップ補足資料</title>
+<style>
+  :root{
+    --paper:#faf9f6; --surface2:#f1efe9; --surface3:#e9e6dc;
+    --ink:#1c1f26; --ink2:#5a6072; --ink3:#8a8f9c;
+    --border:#e3e0d6; --border2:#d2cec0;
+    --accent:#1f4e9c; --gold:#a8720a; --gold-soft:#a8720a22;
+    --pos:#0b7fa8; --neg:#c8442c; --good:#2e7d43;
+    --pos-soft:#0b7fa81a; --neg-soft:#c8442c1a; --accent-soft:#1f4e9c14; --good-soft:#2e7d431a;
+    --warn-bg:#a8720a14; --warn-border:#a8720a55;
+    --tooltip-bg:#1c1f26; --tooltip-ink:#faf9f6;
+    --glass:rgba(250,249,246,0.82);
+    --strip-bg:#f4ecd8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#14181f; --surface2:#1c222c; --surface3:#232a36;
+      --ink:#e8e7e2; --ink2:#9aa0ad; --ink3:#6d7382;
+      --border:#2a3140; --border2:#394153;
+      --accent:#638cd6; --gold:#b98a2e; --gold-soft:#b98a2e2e;
+      --pos:#2f9bb8; --neg:#d4603c; --good:#4caf6d;
+      --pos-soft:#2f9bb824; --neg-soft:#d4603c24; --accent-soft:#638cd61f; --good-soft:#4caf6d24;
+      --warn-bg:#b98a2e1f; --warn-border:#b98a2e66;
+      --tooltip-bg:#e8e7e2; --tooltip-ink:#14181f;
+      --glass:rgba(20,24,31,0.82);
+      --strip-bg:#241f14;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14181f; --surface2:#1c222c; --surface3:#232a36;
+    --ink:#e8e7e2; --ink2:#9aa0ad; --ink3:#6d7382;
+    --border:#2a3140; --border2:#394153;
+    --accent:#638cd6; --gold:#b98a2e; --gold-soft:#b98a2e2e;
+    --pos:#2f9bb8; --neg:#d4603c; --good:#4caf6d;
+    --pos-soft:#2f9bb824; --neg-soft:#d4603c24; --accent-soft:#638cd61f; --good-soft:#4caf6d24;
+    --warn-bg:#b98a2e1f; --warn-border:#b98a2e66;
+    --tooltip-bg:#e8e7e2; --tooltip-ink:#14181f;
+    --glass:rgba(20,24,31,0.82);
+    --strip-bg:#241f14;
+  }
+  *{box-sizing:border-box; margin:0;}
+  html{scroll-behavior:smooth; background:var(--paper);}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    font-size:15px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 80px;}
+  .serif{font-family:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","MS PMincho",Georgia,serif;}
+  .num{font-variant-numeric:tabular-nums; letter-spacing:-0.01em;}
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; background:var(--gold); z-index:80;}
+  .edu-strip{position:sticky; top:0; z-index:60; background:var(--strip-bg); border-bottom:1px solid var(--warn-border);
+    font-size:12px; line-height:1.6; color:var(--ink2); padding:8px 16px; text-align:center;}
+  nav.toc{position:sticky; top:37px; z-index:55; background:var(--glass); backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid var(--border); padding:8px 24px;
+    display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;}
+  nav.toc::-webkit-scrollbar{display:none;}
+  nav.toc a{flex:none; font-size:12px; font-weight:600; color:var(--ink2); text-decoration:none;
+    padding:4px 12px; border-radius:999px; border:1px solid transparent; transition:background .15s ease, color .15s ease;}
+  nav.toc a:hover{background:var(--surface2); color:var(--ink);}
+  nav.toc a:active{transform:scale(0.97);}
+  nav.toc a.on{background:var(--accent-soft); color:var(--accent); border-color:var(--border);}
+  @media (prefers-reduced-transparency: reduce){
+    nav.toc{background:var(--paper); backdrop-filter:none;}
+    .edu-strip{backdrop-filter:none; background:var(--surface2);}
+  }
+  section{scroll-margin-top:96px;}
+  .masthead{border-bottom:3px double var(--border2); padding-bottom:28px; margin-bottom:8px; padding-top:34px;}
+  .eyebrow{font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px;}
+  h1{font-size:clamp(28px,5vw,44px); font-weight:600; letter-spacing:-0.015em; line-height:1.25; text-wrap:balance;}
+  .h1-date{font-size:0.62em; color:var(--ink2); margin-left:0.6em;}
+  @media (max-width:520px){ .h1-date{display:block; margin-left:0; font-size:15px; margin-top:4px;} }
+  .masthead .sub{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin-top:16px; color:var(--ink2); font-size:13px;}
+  .verdict-chip{display:inline-flex; align-items:center; gap:8px; background:var(--warn-bg); border:1px solid var(--warn-border);
+    color:var(--ink); border-radius:999px; padding:5px 16px; font-weight:700; font-size:13.5px;}
+  .verdict-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--neg);flex:none;}
+  .notice{border:1px solid var(--border2); border-left:4px solid var(--gold); background:var(--gold-soft);
+    border-radius:0 6px 6px 0; padding:14px 18px; margin:20px 0 4px; max-width:76ch; font-size:14px;}
+  .notice .co-t{font-weight:700; font-size:13px; letter-spacing:0.06em; margin-bottom:4px; color:var(--gold);}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); gap:10px; margin:26px 0 8px;}
+  .tile{background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:13px 14px 11px;}
+  .tile .k{font-size:11px; letter-spacing:0.06em; color:var(--ink2); text-transform:uppercase; font-weight:600;}
+  .tile .v{font-size:21px; font-weight:700; margin-top:3px; line-height:1.2; letter-spacing:-0.01em;}
+  .tile .d{font-size:12px; margin-top:3px; color:var(--ink2);}
+  .up{color:var(--pos);} .down{color:var(--neg);} .gold-t{color:var(--gold);} .good-t{color:var(--good);}
+  .ic{width:18px;height:18px;flex:none;display:inline-block;}
+  .sec-ic{width:19px;height:19px;color:var(--gold);flex:none;align-self:center;}
+  .chip{width:31px;height:31px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .chip .ic{width:17px;height:17px;}
+  .tile{display:flex;gap:11px;align-items:flex-start;}
+  .tile .tx{min-width:0;}
+  .what .ic{width:16px;height:16px;vertical-align:-3px;margin-right:6px;color:var(--gold);}
+  .g-name .ic{width:17px;height:17px;vertical-align:-3px;margin-right:6px;}
+  .coin{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;margin-right:8px;vertical-align:-7px;overflow:hidden;background:var(--surface3);}
+  .coin img{width:100%;height:100%;object-fit:contain;display:block;}
+  .chip img{width:22px;height:22px;border-radius:50%;display:block;}
+  .ti{width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;display:inline-block;}
+  section{margin-top:56px;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--border2); padding-bottom:10px; margin-bottom:22px;}
+  .sec-no{font-size:13px; color:var(--gold); letter-spacing:0.15em; font-weight:600; flex:none;}
+  h2{font-size:23px; font-weight:600; letter-spacing:0.01em; line-height:1.35; text-wrap:balance;}
+  h3{font-size:16.5px; font-weight:700; margin:30px 0 10px; letter-spacing:0.01em;}
+  p{margin:10px 0; max-width:72ch;}
+  .lead{font-size:16px; max-width:72ch;}
+  ul,ol{padding-left:1.4em; margin:10px 0; max-width:70ch;}
+  li{margin:5px 0;}
+  strong{font-weight:700;}
+  mark{background:var(--gold-soft); color:inherit; padding:0 3px; border-radius:2px;}
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px;}
+  .sec-photo{position:relative; margin:2px 0 20px; border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+  .sec-photo img{display:block; width:100%; aspect-ratio:21/7; object-fit:cover; filter:saturate(0.82);}
+  .sec-photo .cap{position:absolute; left:0; right:0; bottom:0; padding:22px 14px 8px; font-size:11px; color:#f2efe8;
+    background:linear-gradient(transparent, rgba(10,12,16,0.62)); letter-spacing:0.04em;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sec-photo img{filter:saturate(0.8) brightness(0.88);} }
+  :root[data-theme="dark"] .sec-photo img{filter:saturate(0.8) brightness(0.88);}
+  @media (max-width:520px){ .sec-photo img{aspect-ratio:16/7;} }
+  .rv{opacity:0; transform:translateY(10px); transition:opacity .5s ease-out, transform .5s ease-out;}
+  .rv.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .rv{opacity:1; transform:none; transition:opacity .2s ease;}
+    .scen-bar>i,.gauge .fill{transition:none !important;}
+  }
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--border); border-radius:6px; margin:14px 0;}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;}
+  th{background:var(--surface2); text-align:left; font-weight:700; color:var(--ink2); font-size:12px; letter-spacing:0.05em; white-space:nowrap;}
+  th,td{padding:9px 13px; border-bottom:1px solid var(--border); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.n,th.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .pill{display:inline-block; border-radius:999px; padding:1px 10px; font-size:11.5px; font-weight:700; white-space:nowrap;}
+  .pill.neg{background:var(--neg-soft); color:var(--neg);}
+  .pill.pos{background:var(--pos-soft); color:var(--pos);}
+  .pill.neu{background:var(--surface3); color:var(--ink2);}
+  .pill.gold{background:var(--gold-soft); color:var(--gold);}
+  .pill.good{background:var(--good-soft); color:var(--good);}
+  .fig{background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:18px 18px 12px; margin:18px 0;}
+  .fig .fig-title{font-size:13.5px; font-weight:700;}
+  .fig .fig-sub{font-size:12px; color:var(--ink2); margin-top:2px; margin-bottom:8px;}
+  .fig svg{display:block; width:100%; height:auto;}
+  .fig .fig-note{font-size:11.5px; color:var(--ink3); margin-top:6px;}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink2); margin-top:6px;}
+  .legend .sw{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px;}
+  #tooltip{position:fixed; z-index:90; pointer-events:none; display:none; background:var(--tooltip-bg); color:var(--tooltip-ink);
+    font-size:12px; line-height:1.5; padding:6px 10px; border-radius:5px; font-variant-numeric:tabular-nums;
+    box-shadow:0 3px 12px rgba(0,0,0,0.25); max-width:260px;}
+  .gauge{margin:20px 0; max-width:680px;}
+  .gauge .g-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .gauge .g-name{font-weight:700; font-size:14px;}
+  .gauge .g-stat{font-size:12.5px; font-weight:700;}
+  .gauge .track{position:relative; height:14px; background:var(--surface3); border-radius:4px; margin:8px 0 4px; overflow:visible;}
+  .gauge .fill{position:absolute; left:0; top:0; bottom:0; width:0; border-radius:4px 0 0 4px; transition:width .7s ease-out;}
+  .gauge .tick{position:absolute; top:-5px; bottom:-5px; width:2px; background:var(--ink3);}
+  .gauge .tick.alert{background:var(--neg);}
+  .gauge .tick .t-lbl{position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:10.5px; color:var(--ink3); white-space:nowrap;}
+  .gauge .prev{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); opacity:.45;}
+  .gauge .g-scale{display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink3);}
+  .gauge .g-note{font-size:12px; color:var(--ink2); margin-top:4px;}
+  .scen{display:flex; flex-direction:column; gap:12px; margin:16px 0; max-width:640px;}
+  .scen-row .scen-top{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:4px;}
+  .scen-row .name{font-weight:700;}
+  .scen-row .pct{font-weight:700; font-variant-numeric:tabular-nums;}
+  .scen-bar{height:12px; background:var(--surface3); border-radius:3px; overflow:hidden;}
+  .scen-bar>i{display:block; height:100%; border-radius:3px; width:0; transition:width .7s ease-out;}
+  .scen-note{font-size:12px; color:var(--ink2); margin-top:3px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0;}
+  .card{background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:16px 18px;}
+  .card .c-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .card .c-tkr{font-weight:700; font-size:16px;}
+  .card .c-chg{font-weight:700; font-variant-numeric:tabular-nums;}
+  .card .c-meta{font-size:11.5px; color:var(--ink3); margin-top:2px;}
+  .card p{font-size:13px; margin:8px 0 0; color:var(--ink2); max-width:none;}
+  .card p strong{color:var(--ink);}
+  .callout{border:1px solid var(--border2); border-left:4px solid var(--accent); background:var(--accent-soft);
+    border-radius:0 6px 6px 0; padding:14px 18px; margin:18px 0; max-width:76ch;}
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.red{border-left-color:var(--neg); background:var(--neg-soft);}
+  .callout .co-t{font-weight:700; font-size:13px; letter-spacing:0.06em; margin-bottom:4px;}
+  .kv{display:grid; grid-template-columns:auto 1fr; gap:6px 18px; font-size:13.5px; margin:12px 0; max-width:76ch;}
+  .kv dt{font-weight:700; white-space:nowrap; color:var(--ink2);}
+  .kv dd{margin:0;}
+  footer{margin-top:64px; border-top:3px double var(--border2); padding-top:20px; font-size:12.5px; color:var(--ink2);}
+  footer p{max-width:none;}
+  .disclaimer{font-style:italic; margin-top:12px; color:var(--ink3);}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 11v7M9.7 11v7M14.3 11v7M19 11v7"/><path d="M3.5 20.5h17"/></symbol>
+<symbol id="i-oil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5s5.8 6.4 5.8 10.4a5.8 5.8 0 1 1-11.6 0C6.2 9.9 12 3.5 12 3.5z"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7"/><circle cx="8.2" cy="8.2" r="2"/><circle cx="15.8" cy="15.8" r="2"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.2 8.8-2 4.4-4.4 2 2-4.4z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="16" rx="2"/><path d="m8.5 12.8 2.4 2.4 4.6-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2 19.5 6v6.2c0 4.6-3.2 7.4-7.5 8.6-4.3-1.2-7.5-4-7.5-8.6V6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.9-4.9"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 16.5 5.5-5.5 3.6 3.6 7-7.8"/><path d="M14.5 6.5h5.2v5.2"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 5h11.5l-2.2 3.8L17.5 13H6"/></symbol>
+</defs></svg>
+<div class="edu-strip">⚠️ 本レポートは<strong>教育目的の相場環境記録</strong>です。特定の暗号資産・金融商品の売買をすすめるものではありません。AI による自動調査由来の情報を含むため、数値・引用には誤りが含まれる可能性があります。</div>
+
+<nav class="toc" aria-label="目次">
+  <a href="#summary">総括</a><a href="#answers">答え合わせ</a><a href="#why">株との差</a><a href="#alarm">警報器</a><a href="#research">外部リサーチ</a><a href="#gainers">実務連絡・銘柄</a><a href="#next">来週の監視</a>
+</nav>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Weekly Market Report — 月曜フォローアップ補足資料</div>
+    <h1 class="serif"><span style="white-space:nowrap;">週次市場レポート</span><span class="h1-date">2026年11月30日（月）</span></h1>
+    <div class="sub">
+      <span class="verdict-chip"><span class="dot"></span>株は急反発、BTC は戻らず — 8週連続陰線、ただし安値は切り上げ</span>
+      <span>対象週：11/24–11/30</span>
+    </div>
+    <div class="notice">
+      <div class="co-t">本日は通常回です／MEXC の制限が国内3社に広がりました</div>
+      本日 11/30（月）21時は通常回。前半30分で、<strong>先週お伝えした「底のあとに、もう一段」という警戒に対して1週間で何が起きたか</strong>を答え合わせします。後半は質問会です。なお、MEXC との送金制限は <strong>Coincheck が 12/4（金）、bitFlyer が 12/7（月）</strong>から始めます。該当する方は <a href="#gainers">5章の実務連絡</a>を先にご確認ください。
+    </div>
+    <div class="tiles num">
+      <div class="tile"><span class="chip" style="background:#d9822b1f"><img src="assets/btc.png" alt="Bitcoin"></span><div class="tx"><div class="k">BTC</div><div class="v">$59,560</div><div class="d down">週間 −2.1%・8週連続陰線</div></div></div>
+      <div class="tile"><span class="chip" style="color:var(--neg);background:var(--neg-soft)"><svg class="ic"><use href="#i-check"/></svg></span><div class="tx"><div class="k">週足終値 11/29</div><div class="v down">$60,013</div><div class="d">週安値 <strong>$57,300</strong>・200週線比 −12.2%</div></div></div>
+      <div class="tile"><span class="chip" style="color:var(--gold);background:var(--gold-soft)"><svg class="ic"><use href="#i-bank"/></svg></span><div class="tx"><div class="k">米10年金利</div><div class="v gold-t">4.94%</div><div class="d">🟡 横ばい（先週 4.92%）</div></div></div>
+      <div class="tile"><span class="chip" style="color:var(--neg);background:var(--neg-soft)"><svg class="ic"><use href="#i-shield"/></svg></span><div class="tx"><div class="k">信用スプレッド</div><div class="v down">3.77%</div><div class="d">🔴方向 3.5% 超が定着</div></div></div>
+      <div class="tile"><span class="chip" style="color:var(--gold);background:var(--gold-soft)"><svg class="ic"><use href="#i-oil"/></svg></span><div class="tx"><div class="k">原油 WTI</div><div class="v gold-t">$83.1</div><div class="d">🟡 週 −1.1%・$90 割れが継続</div></div></div>
+      <div class="tile"><span class="chip" style="color:var(--neg);background:var(--neg-soft)"><svg class="ic"><use href="#i-percent"/></svg></span><div class="tx"><div class="k">ETF 週間フロー</div><div class="v down">−$1.64B</div><div class="d">🔴 8営業日連続の流出</div></div></div>
+    </div>
+  </header>
+
+  <section id="summary" class="rv" style="margin-top:36px;">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-compass"/></svg><span class="sec-no">総括</span><h2 class="serif">今週の3行まとめ</h2></div>
+    <ol class="lead" style="font-weight:600;">
+      <li>昨日の週足は <strong>$60,013（前週比 <mark>−2.1%</mark>）で8週連続の陰線</strong>。ただし 11/21 の安値 $55,130 は試されず、週の安値は <mark>$57,300</mark> に切り上がりました。日足の終値で 7月安値 $57,800 を割った日はありません。一方、<strong>$62,000 を終値で回復した日もありません</strong>。</li>
+      <li>構図は2週前に戻りました。<strong>株は急反発（S&amp;P500 +5.6%）、ビットコインだけが安い</strong>週です。株を戻したのは米大手半導体企業の経営トップ復帰という個別の材料で、物価や金利の環境が緩んだわけではありません。</li>
+      <li>警報器は<strong>信用スプレッドだけが悪化</strong>しました。株が急反発した週にも 3.5% を超えたままで、3.77% まで広がっています。現物 ETF は8営業日連続の流出で、11月の流出額は月間で過去最大になりました。</li>
+    </ol>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>側</th><th>材料</th><th>位置づけ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill neg">弱気</span></td><td><strong>週足終値 $60,013（−2.1%）・8週連続陰線</strong>。200週線比 −12.2%・50週線比 −18.8%</td><td>取引所の全履歴で最長の9週連続（2022年）まで、あと1週です</td></tr>
+        <tr><td><span class="pill neg">弱気</span></td><td>$62,000 を日足の終値で回復できず。戻りの高値は $64,603 → $62,249 → $61,000 と切り下げ</td><td>安値から9日たっても戻りきれていません</td></tr>
+        <tr><td><span class="pill neg">弱気</span></td><td>現物 ETF は週 −$1.64B・<strong>8営業日連続の流出</strong>。11月は −$5.78B で月間過去最大</td><td>流入に転じた日は、この8営業日で一度もありません</td></tr>
+        <tr><td><span class="pill neg">弱気</span></td><td>株 +5.6% に対して BTC −2.1%。信用スプレッドは 3.77%</td><td>株が戻っても、ビットコインと信用スプレッドは戻りませんでした</td></tr>
+        <tr><td><span class="pill good">強気</span></td><td><strong>11/21 の安値を試さず、週安値は $57,300 に切り上げ</strong>。日足終値で $57,800 割れなし</td><td>講師が待つ「底値圏の形」の、最初の材料が1つ出ました</td></tr>
+        <tr><td><span class="pill good">強気</span></td><td>週足終値は 300週線（$57,830）を約4% 上回って維持</td><td>3週続けて、終値は 200週線と 300週線の間にあります</td></tr>
+        <tr><td><span class="pill good">強気</span></td><td>取引所に置かれた BTC は1か月で約4.2万枚減少。先物の建玉は3月以来の低水準</td><td>レバレッジの整理は進み、取引所の外へ移す動きも続いています</td></tr>
+        <tr><td><span class="pill good">強気</span></td><td>恐怖指数は 10〜13 が約2週間。株の変動の大きさを示す指数は 36 → 24 へ低下</td><td>売られ過ぎの状態は続いています。ただし「反発しやすい状態」と「底」は別です</td></tr>
+        <tr><td><span class="pill neu">両義的</span></td><td>ETH は週 −4.0%（$1,656）。ETH/BTC は 0.0276 で 0.028 を割れ</td><td>前回の安値 $1,538 は割っていませんが、BTC に対しては弱含みました</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:14px;"><strong>今週の一行</strong>: 「株は戻った。ビットコインは戻らなかった。信用スプレッドも戻らなかった」。</p>
+  </section>
+
+  <section id="answers" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-check"/></svg><span class="sec-no">1</span><h2 class="serif">答え合わせ — 安値は切り上げた。ただし戻りの高値も切り下げた</h2></div>
+    <figure class="sec-photo"><img src="assets/lighthouse-storm.jpg" alt="荒い波が打ち寄せる岬に立つ灯台" loading="lazy"><figcaption class="cap">波は高いままですが、今週は 11/21 の安値まで押し戻されませんでした（Photo: Pexels）</figcaption></figure>
+    <p class="lead">先週の配信で講師は、配分を据え置いたうえで「底のあとに、もう一段」を警戒するとお伝えしました。1週間で実際に何が起きたかを、日付順に確認します。</p>
+
+    <div class="fig">
+      <div class="fig-title">今週の BTC — 安値は切り上げ、$62,000 は終値で届かず</div>
+      <div class="fig-sub">単位: USD。各日の終値（Binance 基準）。縦の細線は日中の高値（11/23・11/27）と安値（11/25）</div>
+      <svg viewBox="0 0 660 300" role="img" aria-label="BTCの日次終値。11/22の前週足終値61,271ドルから、11/23は61,271ドル（日中高値64,603ドル）、11/24は59,832ドル、11/25は60,458ドル（日中安値57,300ドル）、11/26は60,577ドル、11/27は59,923ドル（日中高値62,249ドル）、11/28は59,373ドル、11/29の週足終値は60,013ドル、11/30現在は59,560ドル。終値は一度も62,000ドルを回復せず、300週線57,830ドルも割っていない">
+        <g stroke="var(--border2)" stroke-width="1">
+          <line x1="52" y1="20" x2="640" y2="20"/><line x1="52" y1="50" x2="640" y2="50"/><line x1="52" y1="80" x2="640" y2="80"/><line x1="52" y1="110" x2="640" y2="110"/><line x1="52" y1="140" x2="640" y2="140"/><line x1="52" y1="170" x2="640" y2="170"/><line x1="52" y1="200" x2="640" y2="200"/><line x1="52" y1="230" x2="640" y2="230"/><line x1="52" y1="260" x2="640" y2="260"/>
+        </g>
+        <g fill="var(--ink3)" font-size="10.5" font-family="inherit">
+          <text x="46" y="24" text-anchor="end">70k</text><text x="46" y="54" text-anchor="end">68k</text><text x="46" y="84" text-anchor="end">66k</text><text x="46" y="114" text-anchor="end">64k</text><text x="46" y="144" text-anchor="end">62k</text><text x="46" y="174" text-anchor="end">60k</text><text x="46" y="204" text-anchor="end">58k</text><text x="46" y="234" text-anchor="end">56k</text><text x="46" y="264" text-anchor="end">54k</text>
+          <text x="52" y="288">11/22 前週足</text><text x="116" y="288">11/23</text><text x="186" y="288">11/24</text><text x="256" y="288">11/25</text><text x="326" y="288">11/26</text><text x="396" y="288">11/27</text><text x="466" y="288">11/28</text><text x="528" y="288">11/29 週足</text><text x="604" y="288">現在</text>
+        </g>
+        <line x1="52" y1="44.6" x2="640" y2="44.6" stroke="var(--neg)" stroke-width="1.8" stroke-dasharray="6 5"/>
+        <text x="638" y="38" text-anchor="end" font-size="11" font-weight="700" fill="var(--neg)">200週移動平均線 $68,357（約12% 上）</text>
+        <line x1="52" y1="140" x2="640" y2="140" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <text x="638" y="134" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink2)">$62,000（終値で回復できず）</text>
+        <rect x="52" y="201.3" width="588" height="2.5" fill="var(--gold)" opacity="0.85"/>
+        <text x="638" y="219" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--gold)">300週移動平均線 $57,830／7月安値 $57,800</text>
+        <line x1="52" y1="243.1" x2="640" y2="243.1" stroke="var(--neg)" stroke-width="1.2" stroke-dasharray="2 4"/>
+        <text x="58" y="257" font-size="10.5" font-weight="700" fill="var(--neg)">11/21 の安値 $55,130（今週は試さず）</text>
+        <g stroke="var(--ink3)" stroke-width="1.6" stroke-linecap="round">
+          <line x1="130" y1="150.9" x2="130" y2="101"/><line x1="410" y1="171.2" x2="410" y2="136.3"/>
+        </g>
+        <line x1="122" y1="101" x2="138" y2="101" stroke="var(--ink3)" stroke-width="1.6"/>
+        <text x="130" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink2)">日中高値 $64,603</text>
+        <line x1="270" y1="163.1" x2="270" y2="210.5" stroke="var(--neg)" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="262" y1="210.5" x2="278" y2="210.5" stroke="var(--neg)" stroke-width="1.6"/>
+        <text x="270" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--neg)">日中安値 $57,300</text>
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+          points="60,150.9 130,150.9 200,172.5 270,163.1 340,161.3 410,171.2 480,179.4 550,169.8 620,176.6"/>
+        <g fill="var(--accent)">
+          <circle class="pt" cx="60" cy="150.9" r="4" data-d="11/22（日）前週の週足終値（7週連続陰線）" data-v="$61,271"/>
+          <circle class="pt" cx="130" cy="150.9" r="5" data-d="11/23（月）米大手半導体企業の経営トップ復帰で株が急反発。BTC は日中 $64,603 まで上げ、終値は元の水準" data-v="$61,271"/>
+          <circle class="pt" cx="200" cy="172.5" r="4" data-d="11/24（火）bitbank の MEXC 宛て出金制限が開始" data-v="$59,832"/>
+          <circle class="pt" cx="270" cy="163.1" r="5" data-d="11/25（水）米物価指標の発表後に日中 $57,300 まで下落。終値は前日より上" data-v="$60,458"/>
+          <circle class="pt" cx="340" cy="161.3" r="4" data-d="11/26（木）感謝祭で米国市場は休場" data-v="$60,577"/>
+          <circle class="pt" cx="410" cy="171.2" r="4" data-d="11/27（金）日中 $62,249 まで上げたが終値は $60,000 割れ。米国は短縮取引" data-v="$59,923"/>
+          <circle class="pt" cx="480" cy="179.4" r="4" data-d="11/28（土）今週いちばん低い終値" data-v="$59,373"/>
+          <circle class="pt" cx="550" cy="169.8" r="5" data-d="11/29（日）週足終値・8週連続陰線" data-v="$60,013"/>
+          <circle class="pt" cx="620" cy="176.6" r="4" data-d="11/30（月）18時時点" data-v="$59,560"/>
+        </g>
+      </svg>
+      <div class="legend"><span><span class="sw" style="background:var(--accent);"></span>BTC（日次終値）</span><span><span class="sw" style="background:var(--neg);"></span>200週線／日中安値</span><span><span class="sw" style="background:var(--gold);"></span>300週線・7月安値</span><span><span class="sw" style="background:var(--ink3);"></span>日中高値／$62,000</span></div>
+      <div class="fig-note">日付は取引所の基準時刻（UTC）です。ポイントにタッチ/カーソルで数値表示。</div>
+    </div>
+
+    <dl class="kv">
+      <dt>週足の結果</dt><dd><strong>終値 $60,013（−2.1%）・週安値 $57,300</strong>。8週連続の陰線は、取引所の全履歴（2017年〜）で 2022年の9週連続に次ぐ長さです。8週の合計では $86,530 → $60,013（−30.6%）になりました。下げ幅そのものは前の週（−6.2%）より小さく、出来高も約29% 減っています。</dd>
+      <dt>移動平均線</dt><dd>200週線 $68,357 は終値の約12% 上、50週線 $73,889 は約19% 上です。300週線 $57,830 は<strong>日中に一度だけ下回り（11/25 の $57,300）、週足終値は約4% 上</strong>で終えています。</dd>
+      <dt>安値と高値</dt><dd>安値は $55,130（11/21）→ $57,300（11/25）と<strong>切り上げ</strong>。一方で戻りの高値は $64,603（11/23）→ $62,249（11/27）→ $61,000（11/29）と<strong>切り下げ</strong>ています。値幅が上下から狭まっている状態で、どちらに抜けるかはまだ決まっていません。</dd>
+      <dt>勢いの指標</dt><dd>日足の RSI は 11/20 の 17.4 を底に、11/25 の安値の日は 27.2、11/29 は 28.8。<strong>価格が安値に近づいても、指標は前回ほど下がらなかった</strong>形です。週足の RSI は 34.5 で、6月の安値時（32.9）を上回ったままです。</dd>
+    </dl>
+
+    <h3>先週の配信で示されたシナリオに対して — 枝ごとの材料整理</h3>
+    <p>先週の配信で講師は配分を据え置き、「底を打って戻る 約50%／$48,000・$43,000 へもう一段 残りの約半分」という見方を示しました。今週そろった材料を枝ごとに並べます。<strong>配分をどうするかは、本日の配信で講師から</strong>お伝えします。</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>枝（先週の見方）</th><th>今週、その枝に沿う材料</th><th>逆らう材料・留保</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill good">底を打って戻る</span><br>約50%</td><td>11/21 の安値を試さず切り上げ／日足終値で 7月安値を割っていない／300週線を週足終値で維持／週足 RSI が6月の水準を上回ったまま／取引所の BTC 残高が減少／恐怖指数 10〜13 が約2週間／株が急反発</td><td>8週連続陰線／$62,000 を終値で回復できず／株 +5.6% に対して BTC −2.1%／ETF は8営業日連続の流出／ステーブルコインの総量が減少を継続</td></tr>
+        <tr><td><span class="pill neg">もう一段下</span><br>残りの約半分</td><td>上の右列すべて／米物価指標が再び上昇・12/9 の利上げはほぼ織り込み済み／信用スプレッドの 3.5% 超が定着／外部リサーチが中心の見立てを引き下げ（4章）／本日の取引終了時に指数除外が発効</td><td>$48,000 までは週足終値から約20%、$43,000 までは約28% の距離がある／売られ過ぎを示す指標は極端な水準のまま／先物の建玉は整理済み</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout gold">
+      <div class="co-t">💡 データの注記 — 先週ページからの確定値</div>
+      <p style="margin:6px 0 0; max-width:none;">先週のレポートは 11/23 の 15時時点で作成したため、<strong>11/23 の高値は「$61,960」と記載していましたが、その後に $64,603 まで上げて確定</strong>しました。また、先週「暫定 −$1.25B」とお伝えした ETF の週間フローは、<strong>確定値で −$1.79B</strong> でした。今週の −$1.64B はこの確定値と比べて見てください。</p>
+    </div>
+  </section>
+
+  <section id="why" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-bank"/></svg><span class="sec-no">2</span><h2 class="serif">株は戻ったのに、なぜ BTC は戻らないのか</h2></div>
+    <p class="lead">先週は「株・金・ビットコインの同時安」でした。今週は株と金が戻り、ビットコインだけが取り残されています。3週分を並べると、構図の移り変わりが見えます。</p>
+
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>週</th><th class="n">S&amp;P500</th><th class="n">BTC</th><th class="n">金</th><th>構図</th></tr></thead>
+      <tbody>
+        <tr><td>11/9〜11/15</td><td class="n">+2.5%</td><td class="n down">−12.7%</td><td class="n">—</td><td>株高・BTC だけ安</td></tr>
+        <tr><td>11/16〜11/22</td><td class="n down">−8.6%</td><td class="n down">−6.2%</td><td class="n down">−9.5%</td><td>株・金・BTC の同時安</td></tr>
+        <tr><td><strong>11/23〜11/29</strong></td><td class="n"><strong>+5.6%</strong></td><td class="n down"><strong>−2.1%</strong></td><td class="n"><strong>+3.5%</strong></td><td><strong>株高・BTC だけ安に戻る</strong></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>資産</th><th class="n">11/20</th><th class="n">11/27</th><th class="n">週間</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;P500</td><td class="n">6,910</td><td class="n">7,297</td><td class="n">+5.6%</td></tr>
+        <tr><td>ナスダック総合</td><td class="n">22,618</td><td class="n">24,130</td><td class="n">+6.7%</td></tr>
+        <tr><td>ダウ平均</td><td class="n">48,147</td><td class="n">50,775</td><td class="n">+5.5%</td></tr>
+        <tr><td>金（先物）</td><td class="n">$3,515</td><td class="n">$3,640</td><td class="n">+3.5%</td></tr>
+        <tr><td>BTC（週足）</td><td class="n">$61,271</td><td class="n">$60,013</td><td class="n down">−2.1%</td></tr>
+        <tr><td>米10年金利</td><td class="n">4.92%</td><td class="n">4.94%</td><td class="n">+0.02pt</td></tr>
+        <tr><td>ドル指数</td><td class="n">103.81</td><td class="n">104.01</td><td class="n">+0.2%</td></tr>
+        <tr><td>原油 WTI</td><td class="n">$84.0</td><td class="n">$83.1</td><td class="n">−1.1%</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px; color:var(--ink2);">※ BTC は週足（11/22 終値 → 11/29 終値）。ほかは 11/20 終値 → 11/27 終値です。11/26（木）は感謝祭で休場、11/27（金）は短縮取引でした。</p>
+
+    <dl class="kv">
+      <dt>株が戻った理由</dt><dd>11/23（月）、米大手半導体企業が前経営トップの復帰を発表しました。同社の株価は当日 +31%、週では約 +20%。半導体株の指数は週 +9%、株の変動の大きさを示す指数は 36 → 24 へ下がりました。<strong>反発の起点は1社の個別の材料</strong>です。なお、同社をめぐる当局の調査は続いています。</dd>
+      <dt>物価と金利は緩んでいない</dt><dd>11/25（水）に発表された10月の物価指標（コア PCE）は前年比 <strong>+3.3%</strong> で、約3年ぶりの高さでした。7〜9月期の GDP 改定値は年率 +4.3% に上方修正されています。12/9 の FOMC での <strong>0.25% の利上げは、市場でほぼ織り込み済み</strong>です。焦点は「来年1月にもう一度あるか」と「2027年の見通し」に移っています。</dd>
+      <dt>BTC の買い手が戻っていない</dt><dd>現物 ETF は 11/17 から <strong>8営業日連続の流出</strong>（合計 約 $3.44B）。11月の流出額は −$5.78B で、これまで最大だった今年6月（−$4.51B）を上回りました。暗号資産の「待機資金」にあたるステーブルコインの総量も、30日で約 $16B 減っています。</dd>
+      <dt>マイナーの採算</dt><dd>採掘の収益性は少なくとも1年ぶりの低水準で、米大手銀行は平均の生産コストを約 $86,000 と推計しています。現在の価格はこれを大きく下回っており、大手の採掘企業は11月に保有分の売却を進めたと報じられています。</dd>
+      <dt>指数除外は本日発効</dt><dd>BTC 大量保有の米上場企業は、<strong>本日 11/30（月）の米国取引終了時（日本時間 12/1（火）6:00）</strong>に主要な株価指数から外れます。これは同社の「株」が指数連動の資金から売られるという話で、<strong>同社にビットコインの売却を強いるものではありません</strong>。同社は先週も 457 BTC を買い増しています。売りの規模の推計には幅があります。</dd>
+    </dl>
+
+    <div class="callout">
+      <div class="co-t">「株が上がれば BTC も上がる」とは限らない週が続いています</div>
+      この3週間のうち2週は「株高・ビットコインだけ安」でした。株の動きだけを見てビットコインの先行きを考えると、判断を誤りやすい局面です。今のビットコインを動かしているのは、<strong>ETF やステーブルコインといった暗号資産自身の資金の流れ</strong>だと整理できます。
+    </div>
+  </section>
+
+  <section id="alarm" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-shield"/></svg><span class="sec-no">3</span><h2 class="serif">警報器ダッシュボード — 信用スプレッドだけが悪化</h2></div>
+    <p class="lead">黒い縦線が先週の位置、色付きバーが今週の位置です。先週は「金利が緩和・信用スプレッドが再拡大」でした。今週は金利と原油がほぼ横ばいで、<strong>信用スプレッドだけがさらに広がりました</strong>。</p>
+
+    <div class="gauge">
+      <div class="g-head"><span class="g-name"><svg class="ic" style="color:var(--gold)"><use href="#i-percent"/></svg>① 米10年国債利回り</span><span class="g-stat" style="color:var(--gold);">🟡 横ばい 4.94%</span></div>
+      <div class="track">
+        <i class="fill" data-w="62.7%" style="background:linear-gradient(90deg, var(--good), var(--gold) 50%, var(--neg) 64%);"></i>
+        <span class="tick" style="left:53.3%;"><span class="t-lbl">注意 4.8%</span></span>
+        <span class="tick alert" style="left:66.7%;"><span class="t-lbl">警報 5.0%</span></span>
+        <span class="prev" style="left:61.3%;" title="先週 4.92%"></span>
+      </div>
+      <div class="g-scale num"><span>4.0%</span><span>5.5%</span></div>
+      <div class="g-note num">11/20 4.92% → 11/23 4.92% → 11/24 4.91% → 11/25 4.85% → <strong>11/27 4.94%</strong>（週 +0.02pt）。注意ライン 4.8% を割らず、警報ライン 5.0% にも戻りませんでした。色は<strong>黄のまま</strong>です。</div>
+    </div>
+
+    <div class="gauge">
+      <div class="g-head"><span class="g-name"><svg class="ic" style="color:var(--neg)"><use href="#i-shield"/></svg>② 信用スプレッド（HY OAS）</span><span class="g-stat" style="color:var(--neg);">🔴方向 3.77%</span></div>
+      <div class="track">
+        <i class="fill" data-w="88.5%" style="background:linear-gradient(90deg, var(--good) 35%, var(--gold) 50%, var(--neg) 58%);"></i>
+        <span class="tick alert" style="left:50%;"><span class="t-lbl">注意 3.0%</span></span>
+        <span class="prev" style="left:76%;" title="先週 3.52%"></span>
+      </div>
+      <div class="g-scale num"><span>2.0%</span><span>4.0%</span></div>
+      <div class="g-note num">11/19 3.52% → 11/20 3.76% → 11/23 3.63% → 11/24 3.72% → 11/25 3.77% → <strong>11/26 3.77%</strong>。先週の時点で未反映だった 11/20 の株急落分は 3.76% でした。株が急反発した 11/23 にも 3.63% までしか縮まらず、<strong>6営業日続けて 3.5% を超えています</strong>。赤方向のまま、一段と進みました。</div>
+    </div>
+
+    <div class="gauge">
+      <div class="g-head"><span class="g-name"><svg class="ic" style="color:var(--gold)"><use href="#i-oil"/></svg>③ 原油 WTI</span><span class="g-stat" style="color:var(--gold);">🟡 $83 前後</span></div>
+      <div class="track">
+        <i class="fill" data-w="46.2%" style="background:linear-gradient(90deg, var(--good), var(--gold) 45%, var(--neg) 62%);"></i>
+        <span class="tick alert" style="left:60%;"><span class="t-lbl">警報 $90</span></span>
+        <span class="prev" style="left:48%;" title="先週 $84.0"></span>
+      </div>
+      <div class="g-scale num"><span>$60</span><span>$110</span></div>
+      <div class="g-note num">$84.0 → $80.2 → $82.1 → $83.7 → <strong>11/27 は $83.1</strong>（週 −1.1%・週安値 $79.1）。警報ライン $90 を下回る状態が続いています。11/29 の産油国の閣僚会合は、<strong>来年の生産水準の決定を見送り</strong>ました（現行の目標は据え置き）。中東情勢を受けて、欧州の指標原油は $90 台にあります。黄のままです。</div>
+    </div>
+
+    <div class="callout red">
+      <div class="co-t">今週の読み方</div>
+      講師の基準「全部赤になったら一旦退避」に照らすと、現在は<strong>赤方向1（信用）・黄2（金利・原油）</strong>で、先週と同じく該当しません。ただし中身は変わっています。先週は「株安に連れて信用が動いた」でしたが、今週は<strong>株が戻っても信用スプレッドが戻らなかった</strong>週です。次に見るのは、3.5% 超の定着が続くか、4% に近づくかです。
+    </div>
+  </section>
+
+  <section id="research" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-search"/></svg><span class="sec-no">4</span><h2 class="serif">外部リサーチの視点 — 中心の見立てが「12〜1月にもう一段の安値」へ</h2></div>
+    <figure class="sec-photo"><img src="assets/observatory-night.jpg" alt="夜空の下に建つ天文台のドーム" loading="lazy"><figcaption class="cap">遠くを見る道具は、見え方を1つ増やしてくれます。答えを決めてくれるものではありません（Photo: Pexels）</figcaption></figure>
+    <p class="lead">定点観測中の外部リサーチ（サイト）が、11/26 にマクロ全体を扱う号を公開しました（データの基準日は 11/25）。先週ご紹介したビットコイン単独の号（11/19）から、<strong>見立てを一段引き下げて</strong>います。要点だけを整理します。</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>論点</th><th>11/19 号</th><th>11/26 公開の号</th></tr></thead>
+      <tbody>
+        <tr><td><strong>想定期間</strong></td><td>12/11 まで</td><td>2027年1月末まで（約7週間のばした）</td></tr>
+        <tr><td><strong>中心の見立て</strong></td><td>12月にもう一度 $60,000〜61,000 を試し、7月安値は終値で保つ</td><td><strong>12〜1月にもう一段の安値。水準は $46,000〜54,000</strong></td></tr>
+        <tr><td><strong>$40,000 台</strong></td><td>「より大きな金融ショックが必要で、中心の見立てではない」</td><td>中心の見立ての範囲に入った</td></tr>
+        <tr><td><strong>下値の目安</strong></td><td>保有者全体の平均取得単価（約 $54,000）</td><td>それを割ることが底の条件の1つ。下端の目安として <strong>400週移動平均線</strong>（現在 約 $46,500・1月末 約 $48,000）が新しく登場</td></tr>
+        <tr><td><strong>底の時期</strong></td><td>12月上旬を1つの目安</td><td>「12〜1月」よりも、<strong>金が先に底を打ち、その数か月後（2027年3〜6月）</strong>になる可能性のほうを高く見ている</td></tr>
+        <tr><td><strong>底の条件の点検</strong></td><td>—</td><td>9項目のうち、満たしたものは1つ、形成中が1つ、残り7つは未達</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>公開後の4日間で、現実はどう動いたか</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>号が示した条件</th><th>その後の実際（〜11/29）</th><th>状態</th></tr></thead>
+      <tbody>
+        <tr><td>「11月の安値が底」という見方が崩れる条件 = 週足終値で 11月安値を割る</td><td>週足終値 $60,013</td><td><span class="pill good">崩れていない</span></td></tr>
+        <tr><td>週足の RSI が 33 を割ると、底入れの兆しが消える</td><td>34.5（先週 35.4）</td><td><span class="pill gold">保っているが低下中</span></td></tr>
+        <tr><td>保有者全体の平均取得単価（約 $54,000）を割る</td><td>週安値 $57,300</td><td><span class="pill neu">未達</span></td></tr>
+        <tr><td>株の分岐点 = S&amp;P500 が 100週線（約 6,708）を週足終値で保つか</td><td>7,297</td><td><span class="pill good">保っている</span></td></tr>
+        <tr><td>金が下値の帯（約 $3,226〜3,412）に入るか</td><td>金先物 $3,640（週 +3.5%）</td><td><span class="pill neu">帯から離れた</span></td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px; color:var(--ink2);">読み方の注意: この号に付いている確率は「2027年1月末までの BTC の値幅」と「最終的な安値の時期」についての数字で、<strong>講師のシナリオ配分とは別のもの</strong>です。並べて比較しないようご注意ください。水準だけを見ると、講師が指値を考える水準として挙げた $50,000・$48,000 付近に、<strong>別の根拠（400週線）から近い帯が示された</strong>形です。ただし時期の見方は講師の想定より遅い側に寄っています。書き手自身が「価格目標や売買の指示ではない」と明記しており、<strong>ひとつの見方</strong>として距離を置いて読むのが適切です。</p>
+  </section>
+
+  <section id="gainers" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-trend"/></svg><span class="sec-no">5</span><h2 class="serif">実務連絡と銘柄フォロー — MEXC の制限は国内3社へ</h2></div>
+    <p class="lead">日付が迫っている実務連絡があります。先にこちらをご確認ください。</p>
+
+    <div class="callout red">
+      <div class="co-t">⏰ MEXC に資産がある方へ — 取引所ごとの開始日</div>
+      先週お伝えした bitbank に続き、<strong>Coincheck と bitFlyer も MEXC との送金を止める</strong>と公式に発表しました。開始日は取引所ごとに違います。下の表でご自身の取引所をご確認ください。
+    </div>
+
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>取引所</th><th>内容</th><th>開始日（日本時間）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>bitbank</strong></td><td>MEXC 宛ての出金制限は<strong>すでに開始</strong>。MEXC からの入金制限はこれから</td><td>出金 11/24（火）〜／入金 <strong>12/10（木）</strong>〜</td></tr>
+        <tr><td><strong>Coincheck</strong></td><td>MEXC 宛ての送金を停止（申請は自動でキャンセル）。MEXC からの受取は保留して審査</td><td><strong>12/4（金）</strong>（予定）</td></tr>
+        <tr><td><strong>bitFlyer</strong></td><td>MEXC への送付・MEXC からの受取をどちらも停止。登録済みのアドレスへの送付も対象</td><td><strong>12/7（月）</strong>〜</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>MEXC 規制の続報</h3>
+    <dl class="kv">
+      <dt>3社に共通する点</dt><dd>① 別のウォレットやサービスを<strong>経由した間接的な送金も、制限の対象になる場合がある</strong>　② 開始日以降に MEXC から届いた分は残高への反映を保留し、取引内容を審査する　③ 審査の結果によっては、口座の利用制限や契約の終了もあり得る。bitFlyer は、返送する場合の手数料は利用者の負担で、<strong>返送できない場合もある</strong>としています。</dd>
+      <dt>ほかの取引所</dt><dd>上の3社のほかにも、MEXC 宛ての送金を受け付けない取引所があります。一方で、個別の制限を公表していない取引所もあり、<strong>対応は会社ごとに分かれています</strong>。お使いの取引所のお知らせを各自でご確認ください。</dd>
+      <dt>備え方</dt><dd>MEXC に資産がある方は、<strong>お使いの取引所の開始日より前に、余裕を持って</strong>お手続きください。米国の命令の発効日は 12/10（木）で変わりません。確実な経路はなく、不明な点はお使いの取引所のサポートへお問い合わせいただくのが確かです。</dd>
+    </dl>
+
+    <h3>Keplr 流出事件の続報</h3>
+    <dl class="kv">
+      <dt>照会ページ</dt><dd>ソーシャルログインの提供元が、公式サイトに調査結果と回復状況を掲載し、対象かどうかを確認できる照会ページを設けました。確認する場合は、<strong>提供元の公式サイトのトップページからたどってください</strong>。検索結果・広告・DM のリンクからは開かないでください。</dd>
+      <dt>未発表のもの</dt><dd>返還の具体的な手続きと日程は「追って案内」のままです。原因の詳しい報告書もまだ公開されていません。</dd>
+    </dl>
+
+    <h3>iPhone・iPad をお使いの方へ（続報）</h3>
+    <dl class="kv">
+      <dt>修正の状況</dt><dd>開発者向けの試験版で修正されたと報じられています。<strong>一般向けの正式版は 12月の見込みで、現在の最新版ではまだ塞がれていない</strong>、という研究者の指摘が残っています。被害の確認報告はありません。</dd>
+      <dt>対処</dt><dd>先週と同じです。① 使っていないアプリ・出どころの不確かなアプリを削除する　② 正式版が出たら早めに更新する　③ 不安がある場合は、別の安全な端末で新しいウォレットを作り、資産を移す。</dd>
+    </dl>
+
+    <h3>今週の急騰銘柄・持続性チェック（レポートの定点観測）</h3>
+    <p>時価総額上位100位以内で 7日間 +20% を超えたのは<strong>1件だけ</strong>でした（先週は4件）。件数が少ないこと自体が、今週の市場の様子を表しています。配信で講師が言及した銘柄ではなく、<strong>機械的な抽出による観察記録</strong>です。</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>銘柄</th><th class="n">7日間</th><th class="n">30日間</th><th>観察のポイント</th></tr></thead>
+      <tbody>
+        <tr><td><img class="ti" src="assets/btw.png" alt="">BTW</td><td class="n">+110〜155%</td><td class="n">+44%</td><td>市場全体が下げるなかでの、銘柄固有の動きです。確認できた主因は ① 11/17 までの急落（10日で約 −67%）で積み上がった<strong>売り持ちの強制決済</strong>　② 先物が主導し、現物の売買は薄いこと　③ <strong>上位5つのウォレットが全体の約94% を保有</strong>していること。11/27 には韓国の大手取引所が取り扱いを始めましたが、値上がりとの因果は確認できていません。<strong>12/2（水）17時（日本時間）に約1億枚のロック解除</strong>があります。持続性の裏付けは弱い</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px; color:var(--ink2);">7日間の騰落率に幅があるのは、取得した時刻によって値が大きく変わるためです。値動きの荒さそのものを示しています。「上がっている＝強い」とは限らない例としてご覧ください。</p>
+
+    <h3>先週取り上げた銘柄のその後</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>銘柄</th><th class="n">11/23 → 11/30</th><th>観察のポイント</th></tr></thead>
+      <tbody>
+        <tr><td><img class="ti" src="assets/pieverse.png" alt="">PIEVERSE</td><td class="n">+4.0%</td><td>11/25 に一時 約16% 下げてから戻しました。12/14（月）に次のロック解除があります</td></tr>
+        <tr><td><img class="ti" src="assets/prl.png" alt="">PEARL</td><td class="n down">−16.2%</td><td>採掘方式の更新は「試験網のみ・本番の開始時期は未設定」と開発側が明記しました。先週の上昇分をほぼ返しています</td></tr>
+        <tr><td><img class="ti" src="assets/vvv.png" alt="">VVV</td><td class="n down">−3.3%</td><td>先週「噂」としていた取引所での取り扱いは、公式に開始が確認できました。先週の上昇分はおおむね保っています</td></tr>
+        <tr><td><img class="ti" src="assets/rain.png" alt="">RAIN</td><td class="n down">−7.2%</td><td>先週の全戻しのあと、さらに下げました</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px; color:var(--ink2);">先週の4件のうち、1週間後も上昇分を広げたのは1件でした。先週 BTW について「持続性は低い」とお伝えしましたが、結果は逆に大きく上げています。<strong>短期の値動きは、材料の強さだけでは説明できない</strong>ことを示す例です。現時点の判定は上の表のとおりです。</p>
+
+    <h3>講師注目銘柄フォロー（先週の配信で言及された銘柄）</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>銘柄</th><th class="n">先週</th><th class="n">今週</th><th>状況</th></tr></thead>
+      <tbody>
+        <tr><td><img class="ti" src="assets/btc.png" alt="">BTC</td><td class="n">$61,271</td><td class="n down">$60,013（週 −2.1%）</td><td>講師が指値を考える水準として挙げた <strong>$50,000・$48,000 付近</strong>までは、週足終値から約17〜20% の距離があります。今週の安値は $57,300 で、前回の安値を割っていません</td></tr>
+        <tr><td><img class="ti" src="assets/eth.png" alt="">ETH</td><td class="n">$1,724</td><td class="n down">$1,656（週 −4.0%）</td><td>講師が注目点とした<strong>「いまの水準を防衛ラインとして保てるか」</strong>について、週安値は $1,603 で、前回の安値 $1,538 は割っていません。ただし ETH/BTC は 0.0276 へ下がり、今週は BTC より弱い動きでした</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px; color:var(--ink2);">※ 個別銘柄の記載は市場観察の記録であり、売買をすすめるものではありません。</p>
+  </section>
+
+  <section id="next" class="rv">
+    <div class="sec-head"><svg class="sec-ic"><use href="#i-flag"/></svg><span class="sec-no">6</span><h2 class="serif">来週に向けて — 雇用統計、FOMC、CPI の3点セットへ</h2></div>
+    <figure class="sec-photo"><img src="assets/climbers-together.jpg" alt="岩場を声を掛け合いながら登る人たち" loading="lazy"><figcaption class="cap">足場を確かめながら、一歩ずつ。迷う点は後半の質問会でご一緒に整理しましょう（Photo: Pexels）</figcaption></figure>
+    <h3>答えが出るイベント（日付順）</h3>
+    <ol>
+      <li><strong>11/30（月）指数除外の発効</strong> — 米国の取引終了時（日本時間 12/1（火）6:00）。</li>
+      <li><strong>12/2（水）BTW のロック解除</strong>（日本時間 17:00）。</li>
+      <li><strong>12/4（金）米雇用統計</strong>／同日、<strong>Coincheck の MEXC 送金停止</strong>（予定）。</li>
+      <li><strong>12/6（日）週足終値</strong> — 陰線なら9週連続で、取引所の全履歴で最長（2022年）に並びます。</li>
+      <li><strong>12/7（月）bitFlyer の MEXC 送付・受取停止</strong>。</li>
+      <li><strong>12/8〜9 FOMC</strong>（結果は日本時間 12/10（木）未明。参加者の金利見通しも公表）→ <strong>12/10（木）米 CPI・MEXC 命令の発効・bitbank の入金制限</strong> → 12/11（金）米つなぎ予算の期限 → 12/17〜18 日銀。</li>
+    </ol>
+    <h3>価格の定点観測</h3>
+    <ul>
+      <li><strong>最優先: 日足の終値で「$57,800 割れ」と「$62,000 回復」のどちらが先に出るか</strong></li>
+      <li>11/21 の安値 $55,130 を試すか。試す場合、日足の RSI が前回の 17.4 を上回っているか</li>
+      <li>戻りの高値の切り下げ（$64,603 → $62,249 → $61,000）が止まるか</li>
+      <li>週足の RSI が 33 を保つか（現在 34.5）</li>
+      <li>ETH は前回の安値 $1,538、ETH/BTC は6月の安値 0.0253</li>
+    </ul>
+    <h3>警報器と需給の定点観測</h3>
+    <ul>
+      <li><strong>最優先: 信用スプレッド 3.77%</strong> — 3.5% 超の定着が続くか、4% に近づくか</li>
+      <li>米10年金利 4.94% — 4.8〜5.0% の間をどちらに抜けるか</li>
+      <li>現物 ETF — 本日も流出なら9営業日連続。流入に転じる日が出るか</li>
+      <li>ステーブルコインの総量 — 減少が止まるか</li>
+    </ul>
+    <div class="callout">
+      <div class="co-t">本日の配信</div>
+      21時から通常回です。前半30分でこのレポートの中身 — 安値を切り上げた1週間の値動き、株との差、信用スプレッドだけが悪化した警報器 — を講師が解説し、<strong>シナリオの配分をどう見るか</strong>についてお話しします。後半は質問会です。オフ会（12/19（土）お昼・新宿周辺）のご案内もあります。ぜひリアルタイムでご参加ください。
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>データソース</strong>: FRED（fred.stlouisfed.org: DGS10, BAMLH0A0HYM2, DCOILWTICO, SP500）／米商務省の発表資料／米連邦準備制度の公式日程／SEC EDGAR 原文／Binance 公開 API（週足・日足。50週線は完結週足50本の単純平均で $73,889.42、200週線は同200本で $68,357.05、300週線は同300本で $57,829.82、RSI は14期間の実測計算）／CoinGecko／ETF フローは日次トラッカーの複数サイト照合／bitbank・Coincheck・bitFlyer の公式発表／産油国会合の公式声明／セキュリティ続報は複数報道の照合。数値は 2026-11-30 18時（JST）時点の取得値です。米10年金利の 11/27 分と原油は市場の終値（先物）で、信用スプレッドは 11/26 までの値です。11月の月足は本日の終値で確定します（18時時点では約 −23%）。扉写真: Pexels（Ray Bilcliff / K / Elizabeth Olson）。</p>
+    <p class="disclaimer">本レポートは Web3Campus 受講生向けの教育目的の市場環境記録であり、投資助言ではありません。特定の暗号資産・金融商品の売買、保有をすすめるものではなく、文中の「注目」は情報整理上の観点を示すものです。投資判断はご自身の調査と責任で行ってください。</p>
+  </footer>
+</div>
+
+<div id="tooltip" role="tooltip"></div>
+
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.getElementById("progress");
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
+      ticking = false;
+    });
+  }
+  document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var revealed = function(el){
+    el.classList.add("in");
+    el.querySelectorAll(".scen-bar>i,.gauge .fill").forEach(function(b){
+      var w = b.getAttribute("data-w");
+      if(w){ if(reduce){ b.style.width = w; } else { requestAnimationFrame(function(){ b.style.width = w; }); } }
+    });
+  };
+  var els = document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting || e.boundingClientRect.top < 0){ revealed(e.target); io.unobserve(e.target); }
+      });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:[0, 0.05]});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(revealed);
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var cur = -1;
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var i = secs.indexOf(e.target);
+        if(e.isIntersecting && i > -1){ cur = i;
+          links.forEach(function(a,j){ a.classList.toggle("on", j === cur); });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    secs.forEach(function(s){ if(s) io2.observe(s); });
+  }
+
+  var tip = document.getElementById("tooltip");
+  function showTip(e, el){
+    tip.innerHTML = "<strong>" + el.getAttribute("data-d") + "</strong><br>" + el.getAttribute("data-v");
+    tip.style.display = "block";
+    var x = (e.touches ? e.touches[0].clientX : e.clientX);
+    var y = (e.touches ? e.touches[0].clientY : e.clientY);
+    var w = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(8, x - w/2), window.innerWidth - w - 8) + "px";
+    tip.style.top = (y - tip.offsetHeight - 14) + "px";
+  }
+  function hideTip(){ tip.style.display = "none"; }
+  document.querySelectorAll(".pt").forEach(function(pt){
+    pt.style.cursor = "pointer";
+    pt.addEventListener("pointerenter", function(e){ pt.setAttribute("r","6"); showTip(e, pt); });
+    pt.addEventListener("pointermove", function(e){ showTip(e, pt); });
+    pt.addEventListener("pointerleave", function(){ pt.setAttribute("r","4"); hideTip(); });
+  });
+  document.addEventListener("scroll", hideTip, {passive:true});
+})();
+</script>
+</body>
+</html>
