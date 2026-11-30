@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>月曜フォローアップ 2026-11-30 アーカイブ</title>
+<style>
+:root {
+  /* 🍞 食パン × コーギー カラーパレット */
+  --bg-base: oklch(96% 0.025 85);          /* 食パン中身クリーム */
+  --bg-elev: oklch(99% 0.005 85);          /* 純白に近い */
+  --bg-soft: oklch(93% 0.045 75);          /* バター薄め */
+  --bg-mint: oklch(91% 0.05 70);           /* クラスト薄め */
+  --bg-sky:  oklch(94% 0.04 50);           /* キャラメル薄め */
+
+  /* 文字は黒基調 */
+  --text-primary: oklch(12% 0 0);          /* 純黒 */
+  --text-secondary: oklch(32% 0.01 60);    /* ダークブラウングレー */
+  --text-muted: oklch(50% 0.015 60);       /* ミディアムブラウングレー */
+
+  --accent-coral: oklch(58% 0.16 55);      /* こんがり焼き色（メイン） */
+  --accent-amber: oklch(78% 0.16 85);      /* バター黄色 */
+  --accent-mint:  oklch(48% 0.12 50);      /* 焦げ目こげ茶 */
+  --accent-sky:   oklch(68% 0.13 65);      /* キャラメル */
+  --accent-magenta: oklch(58% 0.20 25);    /* ストロベリージャム */
+
+  --border: oklch(86% 0.025 75);           /* 食パン境界線 */
+  --border-hi: oklch(75% 0.04 65);
+  --shadow-sm: 0 2px 8px oklch(50% 0.08 60 / 0.12);
+  --shadow-md: 0 4px 16px oklch(50% 0.08 60 / 0.14);
+  --shadow-lg: 0 12px 32px oklch(50% 0.08 60 / 0.18);
+
+  --font-sans: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  --space-section: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-base);
+  background-image:
+    radial-gradient(at 18% 0%, oklch(94% 0.06 80 / 0.7), transparent 50%),
+    radial-gradient(at 88% 8%, oklch(92% 0.07 60 / 0.55), transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 17px; line-height: 1.75;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-coral); color: white; }
+.container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Sticky header (navbar + AI strip を単一コンテナで包む) */
+.header-stack {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: oklch(100% 0 0 / 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px oklch(70% 0.05 260 / 0.06);
+}
+.navbar {
+  /* sticky は親 .header-stack に委譲 */
+}
+.navbar-inner {
+  max-width: 980px; margin: 0 auto; padding: 0.5rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: flex; flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;  /* flex 内で省略可能に */
+}
+.brand-main {
+  font-weight: 700; font-size: 0.9rem;
+  background: linear-gradient(120deg, var(--accent-coral), var(--accent-magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 0.1rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .brand-sub { font-size: 0.62rem; }
+}
+.nav-links { display: flex; gap: 0.2rem; flex-wrap: wrap; font-size: 0.78rem; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none;
+  padding: 0.18rem 0.55rem; border-radius: 999px;
+  transition: all 0.18s; line-height: 1.3;
+}
+.nav-links a:hover {
+  color: var(--accent-coral); background: var(--bg-soft);
+}
+@media (max-width: 640px) {
+  .nav-links { gap: 0.1rem; font-size: 0.72rem; }
+  .nav-links a { padding: 0.15rem 0.45rem; }
+}
+
+/* AI注意書き（フル版・冒頭表示） */
+.ai-disclaimer {
+  margin: 1.2rem 0 0;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(120deg, oklch(96% 0.06 75), oklch(96% 0.06 30));
+  border: 1px solid oklch(85% 0.08 50);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  display: flex; gap: 0.8rem; align-items: flex-start;
+}
+.ai-disclaimer .icon {
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.ai-disclaimer strong { color: var(--accent-coral); }
+
+/* AI注意書き（短縮版・header-stackの一部として常時表示） */
+.ai-strip {
+  background: oklch(91% 0.07 75 / 0.95);  /* バター薄め */
+  border-top: 1px solid oklch(80% 0.08 65);
+  padding: 0.28rem 1rem;
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.3;
+}
+.ai-strip .icon { margin-right: 0.3rem; }
+.ai-strip strong { color: var(--accent-coral); font-weight: 700; }
+.ai-strip a { color: var(--accent-coral); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+  .ai-strip {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.7rem;
+  }
+}
+
+/* Hero */
+.hero { padding: 2rem 0 1.5rem; }
+.eyebrow {
+  display: inline-block; font-size: 0.75rem; letter-spacing: 0.16em;
+  color: var(--accent-coral); font-weight: 700; text-transform: uppercase;
+  margin-bottom: 0.7rem;
+  padding: 0.3rem 0.8rem; background: var(--bg-soft); border-radius: 999px;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 1.3rem + 1.6vw, 2.3rem);
+  line-height: 1.35; font-weight: 800; letter-spacing: -0.005em;
+  margin-bottom: 0.8rem;
+  color: var(--text-primary);
+}
+.hero h1 .accent {
+  background: linear-gradient(120deg, var(--accent-coral), var(--accent-magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-meta {
+  display: flex; gap: 0.6rem; flex-wrap: wrap;
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin-top: 1.2rem;
+}
+.hero-meta span {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--bg-elev); padding: 0.4rem 0.9rem;
+  border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.hero-meta strong { color: var(--text-primary); font-weight: 700; }
+
+/* Banner notice */
+.banner {
+  margin: 1.4rem 0;
+  padding: 1rem 1.3rem;
+  background: linear-gradient(120deg, var(--bg-mint), var(--bg-sky));
+  border-left: 4px solid var(--accent-mint);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+.banner strong { color: var(--accent-mint); }
+
+/* Vimeo embed (PiP-able) */
+.vimeo-host {
+  position: relative;
+  margin: 1.2rem 0 0.5rem;
+  /* 通常時の高さ枠を確保（PiP化してもレイアウトが詰まらないように） */
+  aspect-ratio: 16 / 9;
+}
+.vimeo-wrap {
+  position: relative; width: 100%; height: 100%;
+  background: var(--bg-elev);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.vimeo-wrap iframe {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; border: 0;
+}
+
+/* PiP状態 — スクロールで右下にミニ表示へ変化 */
+.vimeo-wrap.pip {
+  position: fixed;
+  bottom: 1.2rem; right: 1.2rem;
+  width: clamp(280px, 28vw, 400px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  z-index: 200;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-coral);
+  cursor: grab;
+}
+.vimeo-wrap.pip.minimized {
+  width: 56px; aspect-ratio: 1 / 1;
+  bottom: 1.2rem; right: 1.2rem;
+  background: var(--accent-coral);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-lg);
+  font-size: 1.4rem; color: white;
+}
+.vimeo-wrap.pip.minimized iframe { display: none; }
+.vimeo-wrap.pip.minimized::before {
+  content: '▶'; font-size: 1.4rem; color: white;
+}
+@media (max-width: 640px) {
+  .vimeo-wrap.pip {
+    width: calc(100vw - 1.6rem);
+    right: 0.8rem; bottom: 0.8rem;
+  }
+}
+
+/* PiPコントロール（最小化・閉じる ボタン） */
+.pip-controls {
+  position: absolute; top: 0.4rem; right: 0.4rem;
+  display: none; gap: 0.3rem; z-index: 10;
+}
+.vimeo-wrap.pip:not(.minimized) .pip-controls { display: flex; }
+.pip-controls button {
+  width: 28px; height: 28px;
+  border: 0; border-radius: 50%;
+  background: oklch(0% 0 0 / 0.55); color: white;
+  font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.pip-controls button:hover { background: var(--accent-coral); }
+
+.vimeo-cap {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-align: right; padding: 0.5rem 0.2rem;
+}
+.vimeo-cap a {
+  color: var(--accent-coral); text-decoration: none;
+  font-weight: 600;
+}
+.vimeo-cap a:hover { text-decoration: underline; }
+
+/* Section */
+section { padding: var(--space-section) 0 0; }
+.section-header {
+  display: flex; align-items: center; gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+.section-header h2 {
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.65rem);
+  font-weight: 800; letter-spacing: -0.005em;
+  display: flex; align-items: center; gap: 0.5rem;
+  color: var(--text-primary);
+}
+.section-header h2 .num {
+  display: inline-flex; justify-content: center; align-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: linear-gradient(120deg, var(--accent-coral), var(--accent-amber));
+  color: white; font-size: 0.85rem; font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+.timestamp-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600;
+  color: var(--accent-coral);
+  font-family: var(--font-mono);
+  box-shadow: var(--shadow-sm);
+}
+.timestamp-chip::before { content: '📍'; }
+section .lead {
+  color: var(--text-secondary);
+  font-size: 0.95rem; margin-bottom: 1.3rem;
+}
+
+/* News cards */
+.news-grid { display: grid; gap: 1rem; }
+.news-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.news-card.priority { border-left: 4px solid var(--accent-coral); }
+.news-card.tech { border-left: 4px solid var(--accent-magenta); }
+.news-card-head {
+  display: flex; align-items: center; gap: 0.6rem;
+  flex-wrap: wrap; margin-bottom: 0.6rem;
+}
+.news-card .news-tag {
+  display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--accent-coral); font-weight: 700; text-transform: uppercase;
+}
+.news-card.tech .news-tag { color: var(--accent-magenta); }
+.news-card .timestamp-chip { font-size: 0.72rem; padding: 0.2rem 0.55rem; }
+.news-card h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+.news-card p { font-size: 0.92rem; color: var(--text-secondary); }
+.news-card ul { font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.2rem; margin-top: 0.5rem; }
+.news-card ul li { margin-bottom: 0.3rem; }
+
+/* Watchlist */
+.watchlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+.coin-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s;
+}
+.coin-card:hover { transform: translateY(-2px); }
+.coin-card.recommend {
+  border: 2px solid var(--accent-coral);
+  background: linear-gradient(135deg, var(--bg-soft), var(--bg-elev));
+}
+.coin-card .ticker {
+  font-size: 1.05rem; font-weight: 800;
+  color: var(--accent-coral);
+  font-family: var(--font-mono); letter-spacing: 0.02em;
+}
+.coin-card .ticker .label-recommend {
+  display: inline-block; margin-left: 0.4rem;
+  font-size: 0.62rem; padding: 0.18rem 0.5rem; border-radius: 999px;
+  background: var(--accent-coral); color: white;
+  letter-spacing: 0.08em; vertical-align: middle;
+  font-family: var(--font-sans); font-weight: 700;
+}
+.coin-card .desc {
+  font-size: 0.85rem; color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* QA */
+.qa-list { display: grid; gap: 1rem; }
+.qa-item {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+.qa-q-head {
+  display: flex; gap: 0.6rem; align-items: center;
+  flex-wrap: wrap; margin-bottom: 0.5rem;
+}
+.qa-q {
+  font-weight: 700; color: var(--accent-sky);
+  font-size: 0.95rem;
+}
+.qa-a {
+  font-size: 0.92rem; color: var(--text-secondary);
+}
+.qa-item .timestamp-chip { color: var(--accent-sky); }
+
+/* Strategy box */
+.strategy-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.8rem;
+  margin-top: 1.3rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.strategy-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent-coral), var(--accent-amber), var(--accent-mint));
+}
+.strategy-box h3 {
+  font-size: 1.05rem; margin-bottom: 1rem;
+  color: var(--text-primary); font-weight: 700;
+}
+.strategy-box ul { list-style: none; }
+.strategy-box li {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.92rem;
+}
+.strategy-box li:last-child { border-bottom: none; }
+.strategy-box li strong {
+  color: var(--accent-coral); margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+/* PS */
+.ps-block {
+  margin-top: 2rem;
+  padding: 1.3rem 1.5rem;
+  background: linear-gradient(120deg, var(--bg-soft), var(--bg-elev));
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.ps-block strong { color: var(--accent-magenta); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding: 2rem 0;
+  font-size: 0.82rem; color: var(--text-muted);
+  text-align: center;
+}
+footer a {
+  color: var(--accent-coral); text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 1.5rem; }
+  .strategy-box { padding: 1.2rem 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky header (navbar + AI strip を1つのstickyコンテナで包む) -->
+<div class="header-stack">
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-main">🐕🍞 月曜フォローアップ · 2026-11-30</span>
+        <span class="brand-sub">8週連続の陰線、まだ「底を待つ時期」 — MEXC 制限は国内3社へ、切り替えのご案内</span>
+      </div>
+      <div class="nav-links">
+        <a href="#archive">アーカイブ</a>
+        <a href="#summary">サマリ</a>
+        <a href="#news">ニュース</a>
+        <a href="#watchlist">注目銘柄</a>
+        <a href="#qa">Q&amp;A</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AI注意書き 短縮版（常時表示ストリップ） -->
+  <div class="ai-strip">
+    <span class="icon">🐕</span><strong>AIによる自動文字起こしです</strong> — 誤字や数値ズレの可能性あり、正確な情報は <a href="#archive">動画本編</a> でご確認ください 🍞
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- AI 注意書き -->
+  <div class="ai-disclaimer">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>AI による文字起こし・要約レポートです</strong><br>
+      この記事は配信動画を AI で自動文字起こし・整理して作成しています。固有名詞や数値などに誤りが含まれる可能性があります。
+      <strong>正確な情報は必ず動画本編をご確認ください。</strong>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">🐕🍞 Web3Campus · Monday Follow-up Archive</div>
+    <h1>
+      246_フォローアップ_20261130<br>
+      — <span class="accent">8週連続の陰線、まだ「底を待つ時期」</span> — MEXC 制限は国内3社へ、切り替えのご案内 🍞
+    </h1>
+    <div class="hero-meta">
+      <span>📅 配信日: <strong>2026年11月30日(月)</strong></span>
+      <span>⏱ 長さ: <strong>約64分</strong></span>
+      <span>🐕 講師: <strong>Shin (Web3Campus)</strong></span>
+    </div>
+    <div class="banner">
+      8週連続の陰線となった BTC の見方と、もう一段の下げに備える考え方を整理した64分。MEXC の制限（12/4・12/7・12/10）と、卒業生プランへの切り替えのご案内もお伝えします 🍞 無料の LINE は <a href='https://line.me/R/ti/p/@863dhjsi' target='_blank' rel='noopener' style='color:inherit; font-weight:700;'>こちらから登録</a> できます。詳しい相場データは <a href='/notes/weekly-market-2026-11-30/' style='color:inherit; font-weight:700;'>週次市場レポート（11/30号）</a> とあわせてどうぞ
+    </div>
+  </header>
+
+  <!-- ARCHIVE -->
+  <section id="archive" style="padding-top: 1rem;">
+    <div class="section-header">
+      <h2><span class="num">▶</span>アーカイブ動画</h2>
+      <span class="timestamp-chip" style="background: var(--bg-soft); border-color: var(--accent-coral);">スクロール時は右下に常時表示</span>
+    </div>
+    <div class="vimeo-host" id="vimeoHost">
+      <div class="vimeo-wrap" id="vimeoWrap">
+        <div class="pip-controls">
+          <button type="button" id="btnMinimize" title="最小化">－</button>
+          <button type="button" id="btnRestore" title="元のサイズに戻す">↺</button>
+        </div>
+        <iframe
+          id="vimeoFrame"
+          src="https://player.vimeo.com/video/1251303288?h=d46770f26d"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          title="246_フォローアップ_20261130"></iframe>
+      </div>
+    </div>
+    <div class="vimeo-cap">
+      🔗 <a href="https://vimeo.com/1251303288/d46770f26d" target="_blank" rel="noopener">Vimeo で開く</a>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="section-header">
+      <h2><span class="num">1</span>本日のサマリ</h2>
+      <span class="timestamp-chip">0:00〜</span>
+    </div>
+    <p class="lead">BTC は $60,000 前後でなんとか持ちこたえていますが、週足の陰線は <strong>8週連続</strong>になりました。講師は「今週か来週のどちらかで陽線は付きそうだが、そのあとに<strong>もう一段の下げ</strong>がある可能性のほうが少し高い」と見ており、見方を先週より少し下方向へ寄せています。結論は<strong>「いまはまだ買いの局面ではなく、底を待つ時期」</strong>。後半は、卒業生プランへの切り替えにともなう事務連絡と質問会でした。</p>
+    <div class="strategy-box">
+      <h3>今週の戦略方針</h3>
+      <ul>
+        <li><strong>大きな見方</strong> — 先週から大きくは変えず、少しだけ下方向へ。8月末から続いていた良い流れは、あっという間に元へ戻ったという認識です</li>
+        <li><strong>シナリオ</strong> — $60,000 前後（300週移動平均線）で持ちこたえて回復する確率は<strong>約40%</strong>。いったん戻してから、もう一段下げる確率のほうが少し高いという見立てです（講師いわく感覚的な数字です）</li>
+        <li><strong>下値の目安</strong> — <strong>$48,000 付近</strong>。さらに悪い場合の最も低い目安は <strong>$43,000</strong> で、ここは先週から変わりません</li>
+        <li><strong>長期（積み立て）</strong> — 方針は変わりません。持ち続けながら積み立てを続け、下がった場面では指値を置く、少し多めに買うなどの工夫をします</li>
+        <li><strong>中期（安く買って高く売る）</strong> — アルトコインの上昇局面は今回も不発という見方。底を探しながら、状況を見極めている段階です。入る場合は<strong>必ず損切りを設定</strong>します</li>
+        <li><strong>買い増しを考える時期</strong> — 12月8日の週、あるいは12月から1月にかけて。400週移動平均線の付近まで下げる場面を待ちます</li>
+        <li><strong>警報器3種</strong> — 金利は黄、原油は黄、信用スプレッドは赤。マクロの面でもまだ油断できません</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="section-header">
+      <h2><span class="num">2</span>今週の重要ニュース</h2>
+      <span class="timestamp-chip"></span>
+    </div>
+    <p class="lead">今週は相場チェック4本＋実務連絡＋TIPS＋お知らせ2本の8本立てです。相場に関する記述は講師個人の見立ての記録で、将来の値動きを約束するものではありません。</p>
+
+    <div class="news-grid">
+      <div class="news-card priority">
+        <div class="news-card-head">
+          <span class="news-tag">⭐ ニュース ①</span>
+          <span class="timestamp-chip">3:00〜</span>
+        </div>
+        <h3>今週の戦略 — 少し下方向へ。「もう一度下がる」をやや優勢に</h3>
+        <p>配信の冒頭で、講師は「先週とそこまで大きくは変わっていないが、少し下目線になった」と話しました。これまでは「$60,000 付近で底を付けて回復する」形を主に見ていましたが、今週は<strong>「もう一度下がる」ほうを少し高く</strong>見ています。</p>
+        <ul>
+          <li>資金は長期 50%・中期 30%・短期 20% の3つの財布に分け、財布ごとに進め方を決める、という考え方は変わりません</li>
+          <li>長期の見方は「引き続き下方向へ転換している途中」。米国の中間選挙の頃を境に、8月末からの良い流れが元へ戻ったという認識です</li>
+          <li>今週から12月にかけては<strong>少しだけ回復する可能性も十分ある</strong>と見ています。ただ、その回復は長続きしないのではないか、というのが今の気持ちとのことです</li>
+          <li>下値の目安は <strong>$48,000 付近</strong>、最も低い目安は <strong>$43,000</strong>。この2つは先週から変わっていません</li>
+          <li>いまは上がる幅より下がる幅のほうが大きくなりやすい時期です。中期・短期の資金で入る場合は、<strong>損切りの設定を必ず入れる</strong>ことを改めて強調しました</li>
+        </ul>
+      </div>
+
+      <div class="news-card tech">
+        <div class="news-card-head">
+          <span class="news-tag">ニュース ②</span>
+          <span class="timestamp-chip">6:30〜</span>
+        </div>
+        <h3>BTC・ETH チャート — 8週連続の陰線。400週線まで下げる場面を待つ</h3>
+        <p>BTC の週足は8週連続の陰線です。講師によれば、過去の最長は 2022年の9週連続で、今回はそれに並ぶ水準の珍しさです。そのため<strong>今週か来週は少し回復するか、大きくは下がらない</strong>と見ています。</p>
+        <ul>
+          <li>2022年の例では、連続陰線のあとに一度陽線を付け、そこから<strong>もう一度大きく下げました</strong>。講師は「いまはその場面にあたるのかもしれない」と、当時の形を重ねて見ています</li>
+          <li>陰線が8週も続けば「買い場」に見えます。講師も「いまの水準が安いことは間違いなく、いま買ってもよい」と話しつつ、ご自身は<strong>もう一段下がってから買うほうが安心</strong>という考えです</li>
+          <li>理由は、<strong>ストキャスティクスや RSI がまだ高い位置にある</strong>こと。もう一段下げてもおかしくない位置にいる、という見立てです</li>
+          <li>BTC はいま <strong>300週移動平均線</strong>の付近にあります。ここで持ちこたえる可能性は約40%。割り込んだ場合は、<strong>400週移動平均線</strong>の付近が次の目安です</li>
+          <li>400週線の付近まで下げる時期として見ているのは、<strong>12月8日の週</strong>、あるいは<strong>12月から1月にかけて</strong>。その場面に備えて買いを用意しておきたい、とのことです</li>
+          <li><strong>ETH</strong> — <strong>$1,550 付近</strong>で止まってほしい水準です。BTC につられて割り込む場合は、<strong>$1,380 付近</strong>でヒゲを付けて戻る形を想定しています。指値を置く候補として挙げたのは $1,550、$1,400、$1,380 の3つです</li>
+          <li>ETH もストキャスティクスを見ると下げる余地が残っており、今週いったん陽線を付けたとしても、もう一度下げる可能性のほうが少し高いという見方です</li>
+          <li>移動平均線の実数は <a href="/notes/weekly-market-2026-11-30/">週次市場レポート（11/30号）</a> に収録しています</li>
+        </ul>
+      </div>
+
+      <div class="news-card priority">
+        <div class="news-card-head">
+          <span class="news-tag">ニュース ③</span>
+          <span class="timestamp-chip">14:40〜</span>
+        </div>
+        <h3>株は急反発、BTC は戻らず — 反発の中身と警報器3種</h3>
+        <p>当日公開の週次市場レポートを画面に映しながら確認しました。先週は S&amp;P500 やダウが大きく戻した一方で、BTC は戻りきれていません。3つの警報器は<strong>黄・黄・赤</strong>で、講師は「いまが大チャンスだとして積極的に動くのは少し怖い」と話しています。</p>
+        <ul>
+          <li>株が戻ったきっかけは、<strong>米国の大手半導体企業が前の経営トップの復帰を発表</strong>したことでした。1社の個別の材料による反発で、米国株の全体が立ち直ったわけではありません</li>
+          <li>物価は強めです。11月25日に発表された10月のコア PCE は前年比 <strong>+3.3%</strong>、7〜9月期の GDP 改定値は年率 <strong>+4.3%</strong> へ上方修正されました</li>
+          <li><strong>12月8日（火）〜9日（水）の FOMC</strong> では 0.25% の利上げがほぼ確実と見られています。すでに織り込まれているため、発表そのものより、<strong>1月にもう一度あるかどうかの見通し</strong>が焦点です</li>
+          <li><strong>マイナー（採掘企業）</strong> — 採算が約1年ぶりの低水準です。平均の生産コストは約 $86,000 と推計されており、いまの価格はそれを大きく下回っています。大手が11月に保有分の売却を進めたと報じられており、下落の要因の1つになっています</li>
+          <li><strong>米10年債利回り</strong>（黄） — 少しずつ横ばいになってきました。もう少し下がれば安心できる、という位置です</li>
+          <li><strong>原油</strong>（黄） — 下げ止まっています。講師が見ているラインにちょうど当たって少し反発しており、$75 付近までじわじわ下がってほしい、とのことです</li>
+          <li><strong>信用スプレッド</strong>（赤） — 上がり方が急で、警戒が続きます</li>
+          <li>3週間の動きを並べると「株高・BTC 安 → 株も金も BTC も下落 → 株高・BTC 安」。数字と図は <a href="/notes/weekly-market-2026-11-30/">週次市場レポート（11/30号）</a> にまとめています</li>
+        </ul>
+      </div>
+
+      <div class="news-card tech">
+        <div class="news-card-head">
+          <span class="news-tag">ニュース ④</span>
+          <span class="timestamp-chip">25:20〜</span>
+        </div>
+        <h3>外部リサーチの見立ても「12月〜1月にもう一段」へ</h3>
+        <p>講師が有料で購読し、参考にしている外部のリサーチレポートの最新号を紹介しました。前の号までは「12月に $60,000〜61,000 をもう一度試して持ちこたえる」が中心でしたが、最新号では<strong>「12月から1月にもう一段の安値」</strong>へ見立てが変わっています。</p>
+        <ul>
+          <li>最新号が挙げる水準は <strong>$46,000〜54,000</strong>。目安として 400週移動平均線を使っており、講師の見方と近い帯になりました</li>
+          <li>底を付ける時期については、<strong>金が先に底を打ち、その数か月後に BTC が底を付ける</strong>可能性を高く見ています。講師の「12月〜1月」より、もう少し先になる筋書きです</li>
+          <li>底を確認するための条件を9項目挙げており、満たしたものが1つ、形成中が1つ、残り7つは未達とのことです</li>
+          <li>外部リサーチの見立てと講師の配分は別のものです。どちらも将来の値動きを約束するものではなく、判断の材料としてご覧ください</li>
+          <li>講師のまとめは「同じ話の繰り返しになりますが、<strong>まだ底を待つ時期</strong>です」</li>
+        </ul>
+      </div>
+
+      <div class="news-card priority">
+        <div class="news-card-head">
+          <span class="news-tag">🔐 実務連絡</span>
+          <span class="timestamp-chip">27:30〜</span>
+        </div>
+        <h3>MEXC との入出金の制限が国内3社へ — Coincheck 12/4、bitFlyer 12/7、bitbank 12/10</h3>
+        <p>先週の bitbank に続き、<strong>Coincheck と bitFlyer も MEXC との入出金を制限する</strong>と発表しました。MEXC に資産を置いている方で、国内の取引所へ移す予定がある場合は、<strong>各社の開始日より前に</strong>済ませておくのが確実です。</p>
+        <ul>
+          <li><strong>Coincheck</strong> — 12月4日（金）から（予定）。今週中です</li>
+          <li><strong>bitFlyer</strong> — 12月7日（月）から</li>
+          <li><strong>bitbank</strong> — MEXC からの入金の制限は 12月10日（木）から。それまでは入金できます（出金の制限は 11/24 に始まっています）</li>
+          <li><strong>別のウォレットやサービスを経由した間接的な送金も、制限の対象になる場合があります</strong>。講師も「一度ウォレットに送れば大丈夫、というわけではない」と説明しました</li>
+          <li>開始日以降に MEXC から届いた分は、残高への反映がいったん保留され、取引内容の審査が行われます。結果によっては、口座の利用制限や利用契約の終了もあり得ます</li>
+          <li>bitFlyer の場合は、送り返す対応になると案内されています。その際の手数料は利用者の負担で、返送できない場合もあるとのことです</li>
+          <li>ほかの取引所の対応は会社ごとに分かれており、詳細はまだわかっていません</li>
+          <li>講師の考えは、心配な方は<strong>期限までに国内の取引所へ移しておく</strong>というもの。日本円に替えるところまでは急がなくてもよい、とのことです。ご自身の状況で迷う場合は、各取引所のサポートへの確認や個別相談をご利用ください</li>
+        </ul>
+      </div>
+
+      <div class="news-card tech">
+        <div class="news-card-head">
+          <span class="news-tag">💡 TIPS</span>
+          <span class="timestamp-chip">47:00〜</span>
+        </div>
+        <h3>プロジェクトの情報はどこで調べるか — CoinMarketCap と SoSoValue</h3>
+        <p>質問会で「アルトコインのプロジェクトの情報は、どうやって集めていますか」というご質問があり、講師が使っているサイトを画面で紹介しました。配信内で「リンクをお配りします」とお伝えしたものを、こちらに載せておきます。</p>
+        <ul>
+          <li><strong>CoinMarketCap</strong> — 暗号資産の百科事典のようなサイトです。銘柄ごとに、チャート、取り扱いのある市場、ニュース、保有している企業などがまとまっています（BAND の初めの頃の案内でもご紹介しました）</li>
+          <li><strong>SoSoValue</strong> — 銘柄を「セクター」（株でいう業種のような分類）で見られるのが特徴です。短くまとまったニュース、銘柄ごとの研究レポート、概要・歴史・チーム・ロック解除の予定なども確認できます</li>
+          <li>SoSoValue の「分析」では、恐怖指数や現物 ETF の資金の出入りなどの指標を、「マクロ」では経済指標の発表予定をカレンダーで確認できます</li>
+          <li>リンクはこちらです: <a href="https://sosovalue.com/join/4DNMM160" target="_blank" rel="noopener">SoSoValue（講師の招待リンク）</a>。講師の招待リンクのため、ここから登録すると講師の紹介として記録されます。登録は任意で、サイトのトップから直接ご利用いただくこともできます</li>
+        </ul>
+      </div>
+
+      <div class="news-card priority">
+        <div class="news-card-head">
+          <span class="news-tag">📣 お知らせ</span>
+          <span class="timestamp-chip">39:30〜</span>
+        </div>
+        <h3>本日が切り替えの区切り — 無料 LINE のご案内と、12月の特別対応</h3>
+        <p>これまでお伝えしてきたとおり、<strong>卒業生プランにご加入でない方が Zoom のリアルタイム配信に参加できるのは、本日（11/30）が最後</strong>です。引き続き情報を受け取りたい方のために、無料の LINE をご用意しています。</p>
+        <ul>
+          <li><strong>無料の LINE はこちら</strong>: <a href="https://line.me/R/ti/p/@863dhjsi" target="_blank" rel="noopener">【無料会員専用】Web3Campus（LINE）に登録する</a>。週に1回、月曜セミナーのレポートが届きます</li>
+          <li>卒業生プランに加入された方は、同じ内容が二重に届くことになるため、無料の LINE への登録は不要です</li>
+          <li><strong>12月は特別対応</strong>として、リアルタイムの配信には参加できなくても、<strong>動画の入ったレポート（アーカイブ）をご覧いただける</strong>ようにします。1月以降は、動画なし・文字だけのレポートになります</li>
+          <li><strong>現在の BAND</strong> は、12月31日（木）に向けて段階的に閉じていき、同日に完全に閉鎖します。急に閉じると連絡が取れなくなる方が出るため、少しずつ進めます</li>
+          <li>e ラーニングやマニュアルは、12月に入ってもしばらくご覧いただける状態にしておきます（12月末まで見られるかは未定です）</li>
+          <li><strong>来週から、Zoom のパスワードが変わります</strong>。卒業生プランの方は、新しい案内をご確認のうえご参加ください</li>
+          <li>来週以降は参加人数が少なくなる見込みのため、以前のように、お一人ずつのお話を伺いながら進める形に戻し、質疑応答の時間を長めに取る予定です</li>
+          <li>切り替えにあたっての事務的なご質問は、チャットや個別のご連絡でお寄せください</li>
+        </ul>
+      </div>
+
+      <div class="news-card tech">
+        <div class="news-card-head">
+          <span class="news-tag">📣 お知らせ</span>
+          <span class="timestamp-chip">61:30〜</span>
+        </div>
+        <h3>オフ会（12/19）— 参加のご回答は 12月2日（水）までに</h3>
+        <p>12月19日（土）のオフ会について、参加される方向けのアンケートフォームをご案内しています。お店の予約を早めに確定したいため、<strong>12月2日（水）まで</strong>にご回答をお願いします。</p>
+        <ul>
+          <li>10名以上になる場合は、プロジェクターのある少し広い会場を用意する予定です</li>
+          <li>人数が少ない場合は、落ち着いて話せる場所で、じっくりお話しする形にします</li>
+          <li>どちらの場合も、人数の目安を知りたいので、参加できる方は早めのご回答をお願いします</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCHLIST -->
+  <section id="watchlist">
+    <div class="section-header">
+      <h2><span class="num">3</span>注目銘柄ウォッチリスト</h2>
+      <span class="timestamp-chip">32:30〜</span>
+    </div>
+    <p class="lead">アルトコインのチャートをひととおり確認しました。講師の結論は「もう一段下げそうなので、いまはまだ買いの局面ではない」。ONDO・ENA は戻した分を下げ、PENGU・RENDER は底値の付近で、いずれもストキャスティクスの位置を見ながら様子見としています。下がりきれば買い増しの番になるため、12月から1月にかけては講師の売買の共有が増える見込みです。</p>
+
+    <div class="watchlist">
+      <div class="coin-card">
+        <div class="ticker">BTC</div>
+        <div class="desc">$60,000 前後で持ちこたえています。週足は8週連続の陰線で、今週か来週は陽線が付いてもおかしくありません。ただしストキャスティクスと RSI がまだ高い位置にあり、講師は<strong>もう一段の下げ</strong>をやや優勢に見ています。下値の目安は $48,000 付近（400週移動平均線の帯）、最も低い目安は $43,000 です。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">ETH</div>
+        <div class="desc"><strong>$1,550 付近</strong>で止まってほしい水準。BTC につられて割る場合は $1,380 付近でヒゲを付けて戻る形を想定しています。指値の候補として挙げたのは $1,550、$1,400、$1,380 です。</div>
+      </div>
+      <div class="coin-card recommend">
+        <div class="ticker">HYPE<span class="label-recommend">注目</span></div>
+        <div class="desc">今回見た銘柄の中では、<strong>上昇トレンドがまだ続いている</strong>として、講師がいちばん注目した銘柄です。「いまの状況でも検討の余地がある」と話しましたが、全体の結論は「いまはまだ買いの局面ではない」です。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">MORPHO</div>
+        <div class="desc">大きく下げましたが、形はそれほど悪くないという評価です。ストキャスティクスがもう少し下がれば入りやすい、として様子見としています。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">UNI</div>
+        <div class="desc">RSI がまだ下がりきっていません。もう少し待ちたい、という位置です。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">LDO</div>
+        <div class="desc">価格の位置は良いところまで来ていますが、こちらもまだ下がりきっていないという見方です。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">CC</div>
+        <div class="desc">Canton。もう少し下げれば入りやすくなりそう、という評価でした。</div>
+      </div>
+      <div class="coin-card">
+        <div class="ticker">ZEC</div>
+        <div class="desc">Zcash。上げ下げの幅がとても大きく、講師は「いまはあまり触りたくない」と話しています。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QA -->
+  <section id="qa">
+    <div class="section-header">
+      <h2><span class="num">4</span>Q&amp;A ハイライト</h2>
+      <span class="timestamp-chip"></span>
+    </div>
+    <p class="lead">アルトコインの選び方、卒業生プラン、MEXC、無料 LINE など7件です。</p>
+
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q1. 株式なら事業内容や決算がありますが、アルトコインは何を判断の基準にしていますか？</span>
+          <span class="timestamp-chip">44:50〜</span>
+        </div>
+        <div class="qa-a">基本は<strong>チャートの分析</strong>です。プロジェクトの材料（大きなアップデートの予定、新しい技術の実装、有力な企業や人物の参画など）は価格に影響しますが、いまのような時期はそこまで大きくは効きません。講師の使い方は、価格が下がっている場面で、<strong>アップデートや開発が活発に続いているプロジェクト</strong>かどうかを確かめ、「割安で、しっかり運営されている」と判断できるものを選ぶ、というものです。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q2. プロジェクトの情報は、どうやって手に入れていますか？</span>
+          <span class="timestamp-chip">47:00〜</span>
+        </div>
+        <div class="qa-a">CoinMarketCap と SoSoValue を紹介しました。銘柄ごとの概要、ニュース、研究レポート、指標のチャート、経済指標のカレンダーなどをまとめて確認できます。使い方とリンクは、上の TIPS のカードにまとめています。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q3. 卒業生プランは、明日以降に入ると割引価格ではなくなりますか？ 一度抜けてから入り直した場合は？</span>
+          <span class="timestamp-chip">50:10〜</span>
+        </div>
+        <div class="qa-a"><strong>明日以降に入っても、金額は変わりません</strong>。一度抜けてから入り直した場合も同じ金額です。ただし、これまで残っていた<strong>個別相談チケットは、本日までに加入されない場合は消失します</strong>。チケットが残っている方はご注意ください。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q4. 来年になってから加入しても、金額は変わりませんか？</span>
+          <span class="timestamp-chip">55:00〜</span>
+        </div>
+        <div class="qa-a">講師の現時点の考えとしては、<strong>当面、金額を変える予定はありません</strong>。事業の形が大きく変わる節目までは、いまの金額のままになる見込みとのことです（将来の変更がないことを約束するものではありません）。ご予算やほかのご契約とのかね合いを見て、ご都合のよい時期にご検討ください。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q5. MEXC から自分のウォレットへ移した USDT を、別のコインにスワップするだけでは、対策として不十分ですか？</span>
+          <span class="timestamp-chip">51:30〜</span>
+        </div>
+        <div class="qa-a">講師の回答は「<strong>それだけでは十分とは言えない</strong>」です。各社の案内にあるとおり、ウォレットを経由した間接的な送金も対象になる場合があります。なお、<strong>ウォレットの中の資産そのものは、これまでどおり動かせます</strong>。影響が出るのは国内の取引所へ送ったときで、審査が入る可能性が高くなる、という整理です。審査の基準は公表されておらず、確実と言える方法はありません。国内の取引所へ移す予定がある方は、各社の開始日より前に済ませておくのが確実です。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q6. 無料の LINE では、トークに直接書き込んで質問できますか？</span>
+          <span class="timestamp-chip">54:30〜</span>
+        </div>
+        <div class="qa-a">トークに書き込んでいただくことはできます。ただし、お受けできるのは<strong>卒業生プランやお手続きなど、事務的なお問い合わせ</strong>です。暗号資産そのもののご質問にお答えするのは難しい、とのことです。卒業生の方向けのご案内も、LINE のメニューからご確認いただけます。</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q-head">
+          <span class="qa-q">Q7. 以前、金（ゴールド）について「もっと下がると思う」と話していたのは、何を根拠にしていましたか？</span>
+          <span class="timestamp-chip">57:30〜</span>
+        </div>
+        <div class="qa-a">講師の記憶では、<strong>フィボナッチの水準</strong>を見ていたとのことです。過去の値動きにぴったり重なるラインがあり、$5,000 付近を上限の目安として見ていた、という説明でした（配信中に当時のチャートを確認しながらの回答で、記憶にもとづくお話です）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PS -->
+  <div class="ps-block">
+    <p><strong>P.S.</strong> 卒業生プランにご加入でない方のリアルタイム配信へのご参加は、本日が最後でした。これまでご参加いただき、ありがとうございました。無料の LINE（https://line.me/R/ti/p/@863dhjsi）では、12月は特別に動画入りのレポートをお届けします。来週から Zoom のパスワードが変わります。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div>🐕🍞 Web3Campus · Monday Follow-up Seminar Archive</div>
+  <div style="margin-top: 0.4rem;">
+    🔗 <a href="https://vimeo.com/1251303288/d46770f26d" target="_blank" rel="noopener">Vimeo Archive</a>
+    · <a href="/">アーカイブインデックスへ戻る</a>
+  </div>
+  <div style="margin-top: 0.6rem; font-size: 0.75rem;">
+    © 2026 Web3Campus · 受講生限定 · noindex / nofollow ·
+    <span style="opacity: 0.7;">made with 🍞 by a corgi 🐕</span>
+  </div>
+</footer>
+
+<script>
+/**
+ * PiP (Picture-in-Picture) 動画ヘッダー制御
+ *
+ * 仕組み:
+ * - 動画が画面内にある時: 通常表示（記事の最初に大きく）
+ * - スクロールして画面外に出た時: 右下にミニプレイヤーとして固定表示
+ * - ユーザーが「－」ボタンで丸いアイコンに最小化、「↺」で元のサイズに戻せる
+ */
+(function() {
+  const host = document.getElementById('vimeoHost');
+  const wrap = document.getElementById('vimeoWrap');
+  const btnMinimize = document.getElementById('btnMinimize');
+  const btnRestore = document.getElementById('btnRestore');
+
+  if (!host || !wrap) return;
+
+  let userClosed = false;  // ユーザーが「最小化」を選んだ場合は自動展開しない
+
+  // IntersectionObserver で動画ホストの可視状態を監視
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // 画面内に戻った → PiP解除（最小化中でも展開）
+        wrap.classList.remove('pip', 'minimized');
+      } else {
+        // 画面外に出た → PiP化（最小化中はそのまま）
+        if (!wrap.classList.contains('minimized')) {
+          wrap.classList.add('pip');
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  observer.observe(host);
+
+  // 「－」最小化ボタン: 丸アイコンに変身
+  btnMinimize.addEventListener('click', (e) => {
+    e.stopPropagation();
+    wrap.classList.add('pip', 'minimized');
+  });
+
+  // 「↺」復元ボタン: PiP化解除して元の位置にスクロール
+  btnRestore.addEventListener('click', (e) => {
+    e.stopPropagation();
+    wrap.classList.remove('pip', 'minimized');
+    host.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // 最小化された丸アイコンをクリックで PiP 復活
+  wrap.addEventListener('click', (e) => {
+    if (wrap.classList.contains('minimized')) {
+      wrap.classList.remove('minimized');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
